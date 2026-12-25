@@ -1,0 +1,4 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {convertAmount,csvHistory,validRates}=require('./index.js');
+test('converts a valid amount',()=>{assert.equal(convertAmount(100,83),8300);assert.equal(convertAmount(0,1),0)});
+test('rejects invalid data',()=>{assert.throws(()=>convertAmount(-5,2));assert.throws(()=>convertAmount(5,0));assert.throws(()=>convertAmount(5,NaN));assert.equal(validRates({rates:{USD:1},date:'2025-05-01'}),true);assert.ok(!validRates({date:'bad'}))});
+test('CSV contains the date and source',()=>assert.match(csvHistory([{time:'2025-01-01',from:'USD',to:'INR',amount:2,rate:80,result:160,date:'2025-01-01',source:'API'}]),/"USD","INR","2","80","160"/));
